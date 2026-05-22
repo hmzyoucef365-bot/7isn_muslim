@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>الأذكار اليومية | حصن المسلم - اختيار القسم</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Arabic Support -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #f8f9fc 0%, #eef2f7 100%);
+            color: #1e2a3e;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            padding: 20px 25px 45px;
+        }
+
+        /* Header & Dropdown */
+        .hero {
+            text-align: center;
+            padding: 20px 0 15px;
+            border-bottom: 2px solid #d4af7a;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #2c5f2d, #97bc62);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        .hero p {
+            color: #5a6e7a;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        .selector-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto 30px;
+            max-width: 500px;
+        }
+        .category-select {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            border-radius: 60px;
+            border: 2px solid #d4af7a;
+            background: #fffcf5;
+            color: #2c3e2f;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23805d3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: left 20px center;
+            padding-right: 20px;
+        }
+        .category-select:focus {
+            outline: none;
+            border-color: #b68b40;
+            box-shadow: 0 0 0 3px rgba(180, 130, 70, 0.2);
+        }
+        .badge {
+            background: #e9ecef;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #2c5f2d;
+            font-weight: 600;
+        }
+
+        /* Sections */
+        .section {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            margin-bottom: 35px;
+            border-radius: 32px;
+            padding: 20px 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid rgba(212, 175, 122, 0.3);
+        }
+        .section h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #2c3e2f;
+            border-right: 6px solid #d4af7a;
+            padding-right: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section h2 i {
+            color: #b8925c;
+            font-size: 1.5rem;
+        }
+        .subnote {
+            font-size: 0.85rem;
+            color: #6c7a89;
+            margin-bottom: 20px;
+            background: #f4f1e1;
+            padding: 6px 15px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* Dhikr Card */
+        .dhikr-card {
+            background: white;
+            border-radius: 28px;
+            margin-bottom: 20px;
+            padding: 20px;
+            transition: 0.2s;
+            border: 1px solid #e9e3d5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .dhikr-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            font-weight: 500;
+            color: #1e2f2c;
+            margin-bottom: 12px;
+            word-break: break-word;
+        }
+        .dhikr-trans {
+            font-size: 0.85rem;
+            color: #6f6f6f;
+            margin-bottom: 12px;
+            border-right: 3px solid #d4af7a;
+            padding-right: 12px;
+        }
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            gap: 12px;
+        }
+        .repeat-info {
+            background: #f0f2f5;
+            border-radius: 60px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c5f2d;
+        }
+        .counter-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fcf9f0;
+            padding: 5px 12px;
+            border-radius: 50px;
+        }
+        .counter-btn {
+            background: #e2e6ea;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #2c3e2f;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .counter-btn.reset {
+            background: #f1d5b5;
+            color: #a5581c;
+        }
+        .counter-btn:hover {
+            background: #cbd5e1;
+            transform: scale(0.96);
+        }
+        .counter-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            min-width: 45px;
+            text-align: center;
+            font-family: monospace;
+        }
+        .target-info {
+            font-size: 0.75rem;
+            color: #a5713c;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            border-top: 1px solid #e0d6c0;
+            padding-top: 20px;
+        }
+        @media (max-width: 650px) {
+            .container { padding: 15px; }
+            .section { padding: 15px; }
+            .dhikr-text { font-size: 1rem; }
+            .counter-area { gap: 6px; }
+            .counter-btn { width: 32px; height: 32px; }
+        }
+        button {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-mosque"></i> الأذكار اليومية</h1>
+        <p>أذكار الصباح والمساء · النوم · السفر · وأذكار يومية شاملة</p>
+        <div class="badge"><i class="fas fa-list-dropdown"></i> اختر القسم من القائمة المنسدلة</div>
+    </div>
+
+    <!-- Dropdown Filter -->
+    <div class="selector-wrapper">
+        <select id="categorySelect" class="category-select">
+            <option value="all">📖 جميع الأذكار</option>
+            <option value="ayatul-kursi">🌟 آية الكرسي</option>
+            <option value="morning">🌅 أذكار الصباح</option>
+            <option value="evening">🌙 أذكار المساء</option>
+            <option value="sleep">🛌 أذكار قبل النوم</option>
+            <option value="travel">🚗 دعاء السفر</option>
+            <option value="misc">📿 بقية الأذكار اليومية المهمة</option>
+        </select>
+    </div>
+
+    <!-- ========================= آية الكرسي ========================= -->
+    <div id="ayatul-kursi" class="section category-section">
+        <h2><i class="fas fa-ayat"></i> آية الكرسي</h2>
+        <div class="dhikr-card">
+            <div class="dhikr-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+            ﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۚ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾</div>
+            <div class="dhikr-trans">تُقرأ في أذكار الصباح والمساء، وقبل النوم، ودبر كل صلاة مكتوبة.</div>
+        </div>
+    </div>
+
+    <!-- ========================= أذكار الصباح ========================= -->
+    <div id="morning" class="section category-section">
+        <h2><i class="fas fa-sun"></i> أذكار الصباح</h2>
+        <div class="subnote"><i class="far fa-clock"></i> من الفجر إلى طلوع الشمس</div>
+
+        <!-- المعوذات 3 مرات -->
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ ×٣<br>﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴾ ×٣<br>﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴾ ×٣</div>
+            <div class="dhikr-trans">المعوذات (الإخلاص، الفلق، الناس) – ثلاث مرات</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="1">
+            <div class="dhikr-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.</div>
+            <div class="dhikr-trans">مرة واحدة</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="1">
+            <div class="dhikr-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.</div>
+            <div class="dhikr-trans">سيد الاستغفار – من قالها موقناً دخل الجنة</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="4">
+            <div class="dhikr-text">اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.</div>
+            <div class="dhikr-trans">(٤ مرات)</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="7">
+            <div class="dhikr-text">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">اللَّهُمَّ عافِني في بَدَني، اللَّهُمَّ عافِني في سَمْعي، اللَّهُمَّ عافِني في بَصَري، لا إلهَ إلَّا أنتَ. اللَّهُمَّ إنِّي أعوذُ بكَ مِن الكُفرِ والفَقرِ، وأعوذُ بكَ مِن عَذابِ القَبرِ، لا إلهَ إلَّا أنتَ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">سُبْحَانَ اللهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.</div>
+            <div class="dhikr-trans">(للصباح فقط)</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="10">
+            <div class="dhikr-text">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.</div>
+        </div>
+    </div>
+
+    <!-- ========================= أذكار المساء ========================= -->
+    <div id="evening" class="section category-section">
+        <h2><i class="fas fa-moon"></i> أذكار المساء</h2>
+        <div class="subnote"><i class="far fa-clock"></i> من العصر إلى غروب الشمس</div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ + ﴿ الْفَلَقِ ﴾ + ﴿ النَّاسِ ﴾ (ثلاث مرات)</div>
+            <div class="dhikr-trans">المعوذات ثلاثاً</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="1">
+            <div class="dhikr-text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="1">
+            <div class="dhikr-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ (سيد الاستغفار) ... فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="4">
+            <div class="dhikr-text">اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ ... أَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="7">
+            <div class="dhikr-text">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">اللَّهُمَّ عافِني في بَدَني، سَمْعي، بَصَري ... وأعوذُ بكَ مِن عَذابِ القَبرِ.</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.</div>
+            <div class="dhikr-trans">(خاص بالمساء)</div>
+        </div>
+        <div class="dhikr-card" data-repetitions="10">
+            <div class="dhikr-text">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.</div>
+        </div>
+    </div>
+
+    <!-- ========================= أذكار قبل النوم ========================= -->
+    <div id="sleep" class="section category-section">
+        <h2><i class="fas fa-bed"></i> أذكار النوم</h2>
+        <div class="dhikr-card" data-repetitions="3">
+            <div class="dhikr-text">اجمع كفيك واقرأ (الإخلاص، الفلق، الناس) ثم امسح ما استطعت من جسدك (الرأس، الوجه) - ثلاث مرات.</div>
+        </div>
+        <div class="dhikr-card"><div class="dhikr-text">آية الكرسي (تحميك حتى تصبح)</div><div class="dhikr-trans">تقرأ مرة</div></div>
+        <div class="dhikr-card"><div class="dhikr-text">الآيتان الأخيرتان من سورة البقرة: {آمَنَ الرَّسُولُ...} إلى آخر السورة.</div><div class="dhikr-trans">تكفي من كل سوء</div></div>
+        <div class="dhikr-card" data-repetitions="1"><div class="dhikr-text">بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.</div></div>
+        <div class="dhikr-card" data-repetitions="1"><div class="dhikr-text">اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا.</div></div>
+        <div class="dhikr-card" data-repetitions="3"><div class="dhikr-text">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.</div></div>
+        <div class="dhikr-card" data-repetitions="33"><div class="dhikr-text">سُبْحَانَ اللهِ (٣٣ مرة)</div></div>
+        <div class="dhikr-card" data-repetitions="33"><div class="dhikr-text">الْحَمْدُ لِلَّهِ (٣٣ مرة)</div></div>
+        <div class="dhikr-card" data-repetitions="34"><div class="dhikr-text">اللَّهُ أَكْبَرُ (٣٤ مرة)</div></div>
+    </div>
+
+    <!-- ========================= دعاء السفر ========================= -->
+    <div id="travel" class="section category-section">
+        <h2><i class="fas fa-caravan"></i> دعاء السفر</h2>
+        <div class="dhikr-card"><div class="dhikr-text">اللهُ أكْبَرُ، اللهُ أكْبَرُ، اللهُ أكْبَرُ، {سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ}، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ.</div><div class="dhikr-trans">وعند الرَّجَع يزيد: آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ</div></div>
+    </div>
+
+    <!-- ========================= بقية الأذكار اليومية المهمة ========================= -->
+    <div id="misc" class="section category-section">
+        <h2><i class="fas fa-hands-praying"></i> بقية الأذكار اليومية المهمة</h2>
+        <div class="dhikr-card"><div class="dhikr-text">الاستيقاظ: الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.</div></div>
+        <div class="dhikr-card"><div class="dhikr-text">دخول الخلاء: بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ. الخروج: غُفْرَانَكَ.</div></div>
+        <div class="dhikr-card"><div class="dhikr-text">عند الخروج من البيت: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.</div></div>
+        <div class="dhikr-card"><div class="dhikr-text">دخول البيت: بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى اللهِ رَبِّنَا تَوَكَّلْنَا، ثم يسلم على أهله.</div></div>
+        <div class="dhikr-card"><div class="dhikr-text">دخول المسجد: بِسْمِ اللهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.</div><div class="dhikr-text">الخروج: بِسْمِ اللهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.</div></div>
+        <div class="dhikr-card"><div class="dhikr-text">قبل الطعام: بِسْمِ اللَّهِ. (من نسي: بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ) بعد الطعام: الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.</div></div>
+        <div class="dhikr-card"><div class="dhikr-text">دعاء الهم والحزن: اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.</div></div>
+    </div>
+
+    <footer>
+        <i class="fas fa-leaf"></i> الأذكار كاملة من كتاب الله وسنة رسوله ﷺ — رددها بنية وثبات
+    </footer>
+</div>
+
+<script>
+    // Initialize counters for cards with data-repetitions attribute
+    function initCounters() {
+        document.querySelectorAll('.dhikr-card[data-repetitions]').forEach(card => {
+            // avoid re-initializing if already has counter widget
+            if (card.querySelector('.custom-counter-widget')) return;
+            const targetReps = parseInt(card.getAttribute('data-repetitions'), 10);
+            if (isNaN(targetReps)) return;
+
+            const widgetDiv = document.createElement('div');
+            widgetDiv.className = 'counter-area custom-counter-widget';
+            widgetDiv.style.marginTop = '12px';
+            
+            const decrementBtn = document.createElement('button');
+            decrementBtn.innerHTML = '<i class="fas fa-minus"></i>';
+            decrementBtn.className = 'counter-btn';
+            const countSpan = document.createElement('span');
+            countSpan.className = 'counter-value';
+            countSpan.textContent = '0';
+            const incrementBtn = document.createElement('button');
+            incrementBtn.innerHTML = '<i class="fas fa-plus"></i>';
+            incrementBtn.className = 'counter-btn';
+            const resetBtn = document.createElement('button');
+            resetBtn.innerHTML = '<i class="fas fa-undo-alt"></i>';
+            resetBtn.className = 'counter-btn reset';
+            
+            const targetSpan = document.createElement('span');
+            targetSpan.className = 'target-info';
+            targetSpan.textContent = ` / ${targetReps}`;
+            
+            widgetDiv.appendChild(decrementBtn);
+            widgetDiv.appendChild(countSpan);
+            widgetDiv.appendChild(targetSpan);
+            widgetDiv.appendChild(incrementBtn);
+            widgetDiv.appendChild(resetBtn);
+            
+            if (!card.querySelector('.repeat-info')) {
+                const infoSpan = document.createElement('div');
+                infoSpan.className = 'repeat-info';
+                infoSpan.innerHTML = `<i class="fas fa-redo-alt"></i> يُكرر ${targetReps} ${targetReps === 1 ? 'مرة' : (targetReps === 2 ? 'مرتين' : 'مرات')}`;
+                if (card.querySelector('.meta')) card.querySelector('.meta').prepend(infoSpan);
+                else card.appendChild(infoSpan);
+            }
+            
+            const existingMeta = card.querySelector('.meta');
+            if (existingMeta) {
+                existingMeta.after(widgetDiv);
+            } else {
+                card.appendChild(widgetDiv);
+            }
+            
+            let current = 0;
+            const updateDisplay = () => {
+                countSpan.textContent = current;
+                if (current >= targetReps) countSpan.style.color = '#2a7221';
+                else countSpan.style.color = '#1e2a3e';
+            };
+            incrementBtn.addEventListener('click', () => { if (current < targetReps) current++; updateDisplay(); });
+            decrementBtn.addEventListener('click', () => { if (current > 0) current--; updateDisplay(); });
+            resetBtn.addEventListener('click', () => { current = 0; updateDisplay(); });
+            updateDisplay();
+        });
+    }
+
+    // Filter sections based on dropdown
+    function filterSections(selectedId) {
+        const sections = document.querySelectorAll('.category-section');
+        sections.forEach(section => {
+            if (selectedId === 'all') {
+                section.classList.remove('hidden-section');
+            } else {
+                if (section.id === selectedId) {
+                    section.classList.remove('hidden-section');
+                } else {
+                    section.classList.add('hidden-section');
+                }
+            }
+        });
+    }
+
+    // add hidden-section class style
+    const style = document.createElement('style');
+    style.textContent = `.hidden-section { display: none !important; }`;
+    document.head.appendChild(style);
+
+    // setup dropdown event
+    const dropdown = document.getElementById('categorySelect');
+    if (dropdown) {
+        dropdown.addEventListener('change', (e) => {
+            filterSections(e.target.value);
+        });
+        // initial: show all (default)
+        filterSections('all');
+    }
+
+    // initialize counters after DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+        initCounters();
+        // For dhikr cards without meta to have a clean look
+        document.querySelectorAll('.dhikr-card').forEach(card => {
+            if (!card.querySelector('.meta') && !card.querySelector('.counter-area')) {
+                const metaDiv = document.createElement('div');
+                metaDiv.className = 'meta';
+                const repSpan = document.createElement('span');
+                repSpan.className = 'repeat-info';
+                repSpan.innerHTML = '<i class="fas fa-check-circle"></i> ذكر مأثور';
+                metaDiv.appendChild(repSpan);
+                card.appendChild(metaDiv);
+            } else if (!card.querySelector('.repeat-info') && card.querySelector('.meta') && !card.querySelector('.counter-area')) {
+                const repSpan = document.createElement('span');
+                repSpan.className = 'repeat-info';
+                repSpan.innerHTML = '<i class="fas fa-bookmark"></i> ذكر مأثور';
+                card.querySelector('.meta').prepend(repSpan);
+            }
+        });
+    });
+</script>
+</body>
+</html>
